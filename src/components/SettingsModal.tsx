@@ -38,7 +38,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, c
     try {
       await overseerr.testConnection();
       setTestStatus('success');
-    } catch (error) {
+    } catch {
       setTestStatus('error');
     }
   };
@@ -49,8 +49,12 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, c
         <div className="p-6 border-b border-zinc-700 flex justify-between items-center">
           <h2 className="text-xl font-semibold text-white">Settings</h2>
           {canClose && (
-            <button onClick={onClose} className="text-zinc-400 hover:text-white">
-              <X size={24} />
+            <button
+              onClick={onClose}
+              className="text-zinc-400 hover:text-white"
+              aria-label="Close settings"
+            >
+              <X size={24} aria-hidden="true" />
             </button>
           )}
         </div>
@@ -60,8 +64,9 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, c
           <div className="space-y-4">
             <h3 className="text-lg font-medium text-zinc-300">Overseerr Configuration</h3>
             <div>
-              <label className="block text-sm font-medium text-zinc-400 mb-1">Overseerr URL</label>
+              <label htmlFor="overseerrUrl" className="block text-sm font-medium text-zinc-400 mb-1">Overseerr URL</label>
               <input
+                id="overseerrUrl"
                 type="text"
                 name="overseerrUrl"
                 value={formData.overseerrUrl}
@@ -71,8 +76,9 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, c
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-zinc-400 mb-1">Overseerr API Key</label>
+              <label htmlFor="overseerrApiKey" className="block text-sm font-medium text-zinc-400 mb-1">Overseerr API Key</label>
               <input
+                id="overseerrApiKey"
                 type="password"
                 name="overseerrApiKey"
                 value={formData.overseerrApiKey}
@@ -120,8 +126,9 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, c
           <div className="space-y-4">
             <h3 className="text-lg font-medium text-zinc-300">Gemini Configuration</h3>
             <div>
-              <label className="block text-sm font-medium text-zinc-400 mb-1">Gemini API Key</label>
+              <label htmlFor="geminiApiKey" className="block text-sm font-medium text-zinc-400 mb-1">Gemini API Key</label>
               <input
+                id="geminiApiKey"
                 type="password"
                 name="geminiApiKey"
                 value={formData.geminiApiKey}
