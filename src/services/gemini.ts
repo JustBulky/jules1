@@ -4,6 +4,7 @@ import type { Settings, Message } from '../types';
 
 export class GeminiService {
   private genAI: GoogleGenerativeAI;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   private model: any;
   private overseerr: OverseerrService;
 
@@ -70,6 +71,7 @@ export class GeminiService {
     });
   }
 
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   async sendMessage(history: Message[], newMessage: string, onTokenUsageUpdate?: (usage: any) => void): Promise<Message[]> {
     // Convert our internal Message format to Gemini's format
     // Note: Gemini stateful chat history is separate, but we can just send the context or use startChat
@@ -84,8 +86,6 @@ export class GeminiService {
 
     const chat = this.model.startChat({
         history: validHistory.map(h => ({
-    const chat = this.model.startChat({
-        history: history.filter(h => h.role !== 'system').map(h => ({
             role: h.role === 'assistant' ? 'model' : 'user',
             parts: [{ text: h.content }],
         })),
@@ -110,7 +110,6 @@ export class GeminiService {
 
         while (functionCalls && functionCalls.length > 0) {
             // For each function call, execute it
-            const call = functionCalls[0];
             const call = functionCalls[0]; // Simplification: handle first call. Gemini usually does one at a time or parallel.
 
             // Log thought process? Gemini doesn't always expose "thought" separate from text.
@@ -137,6 +136,7 @@ export class GeminiService {
                 } else {
                     functionResponse = { error: "Unknown tool" };
                 }
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
             } catch (err: any) {
                  functionResponse = { error: err.message };
             }

@@ -46,9 +46,11 @@ export class OverseerrService {
       throw new Error(`Search failed: ${response.statusText}`);
     }
 
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const data: OverseerrResponse<any> = await response.json();
 
     // Normalize data
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     return data.results.map((item: any) => ({
       id: item.id,
       mediaType: item.mediaType,
@@ -59,6 +61,7 @@ export class OverseerrService {
     }));
   }
 
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   async requestMedia(request: MediaRequest): Promise<any> {
     const url = `${this.baseUrl}/api/v1/request`;
     const body = {

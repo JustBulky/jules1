@@ -71,6 +71,7 @@ function AppContent() {
       );
 
       setMessages(prev => [...prev, ...newMessages]);
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     } catch (error: any) {
       console.error(error);
       setMessages(prev => [...prev, {
