@@ -51,6 +51,9 @@ export const ChatInput: React.FC<ChatInputProps> = ({ onSend, disabled }) => {
         <button
           type="submit"
           disabled={!input.trim() || disabled}
+          aria-label={disabled ? "Sending request" : "Send request"}
+          title="Send request"
+          aria-busy={disabled}
           className="p-3 mb-1 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:bg-transparent disabled:text-zinc-500 transition-all"
         >
           {disabled ? <Loader2 className="animate-spin" size={20} /> : <Send size={20} />}
