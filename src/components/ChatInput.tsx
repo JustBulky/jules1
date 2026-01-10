@@ -38,7 +38,9 @@ export const ChatInput: React.FC<ChatInputProps> = ({ onSend, disabled }) => {
   return (
     <div className="w-full max-w-3xl mx-auto p-4 bg-zinc-900 border-t border-zinc-800">
       <form onSubmit={handleSubmit} className="relative flex items-end gap-2 bg-zinc-800 rounded-xl p-2 border border-zinc-700 focus-within:border-blue-500 transition-colors">
+        <label htmlFor="chat-input" className="sr-only">Message Input</label>
         <textarea
+          id="chat-input"
           ref={textareaRef}
           value={input}
           onChange={(e) => setInput(e.target.value)}
@@ -51,6 +53,8 @@ export const ChatInput: React.FC<ChatInputProps> = ({ onSend, disabled }) => {
         <button
           type="submit"
           disabled={!input.trim() || disabled}
+          aria-label="Send message"
+          title="Send message"
           className="p-3 mb-1 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:bg-transparent disabled:text-zinc-500 transition-all"
         >
           {disabled ? <Loader2 className="animate-spin" size={20} /> : <Send size={20} />}
