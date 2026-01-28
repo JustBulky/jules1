@@ -44,12 +44,23 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, c
   };
 
   return (
-    <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50 p-4">
+    <div
+      className="fixed inset-0 bg-black/70 flex items-center justify-center z-50 p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="settings-title"
+    >
       <div className="bg-zinc-900 border border-zinc-700 rounded-lg w-full max-w-lg shadow-xl flex flex-col max-h-[90vh]">
         <div className="p-6 border-b border-zinc-700 flex justify-between items-center">
-          <h2 className="text-xl font-semibold text-white">Settings</h2>
+          <h2 id="settings-title" className="text-xl font-semibold text-white">
+            Settings
+          </h2>
           {canClose && (
-            <button onClick={onClose} className="text-zinc-400 hover:text-white">
+            <button
+              onClick={onClose}
+              className="text-zinc-400 hover:text-white"
+              aria-label="Close settings"
+            >
               <X size={24} />
             </button>
           )}
@@ -60,8 +71,11 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, c
           <div className="space-y-4">
             <h3 className="text-lg font-medium text-zinc-300">Overseerr Configuration</h3>
             <div>
-              <label className="block text-sm font-medium text-zinc-400 mb-1">Overseerr URL</label>
+              <label htmlFor="overseerrUrl" className="block text-sm font-medium text-zinc-400 mb-1">
+                Overseerr URL
+              </label>
               <input
+                id="overseerrUrl"
                 type="text"
                 name="overseerrUrl"
                 value={formData.overseerrUrl}
@@ -71,8 +85,11 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, c
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-zinc-400 mb-1">Overseerr API Key</label>
+              <label htmlFor="overseerrApiKey" className="block text-sm font-medium text-zinc-400 mb-1">
+                Overseerr API Key
+              </label>
               <input
+                id="overseerrApiKey"
                 type="password"
                 name="overseerrApiKey"
                 value={formData.overseerrApiKey}
@@ -120,8 +137,11 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, c
           <div className="space-y-4">
             <h3 className="text-lg font-medium text-zinc-300">Gemini Configuration</h3>
             <div>
-              <label className="block text-sm font-medium text-zinc-400 mb-1">Gemini API Key</label>
+              <label htmlFor="geminiApiKey" className="block text-sm font-medium text-zinc-400 mb-1">
+                Gemini API Key
+              </label>
               <input
+                id="geminiApiKey"
                 type="password"
                 name="geminiApiKey"
                 value={formData.geminiApiKey}
