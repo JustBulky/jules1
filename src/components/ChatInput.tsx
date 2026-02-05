@@ -44,6 +44,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({ onSend, disabled }) => {
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={handleKeyDown}
           disabled={disabled}
+          aria-label="Message to Media Concierge"
           placeholder="What would you like to request?"
           className="w-full bg-transparent text-white placeholder-zinc-500 resize-none outline-none py-3 px-2 min-h-[50px] max-h-[200px]"
           rows={1}
@@ -51,9 +52,11 @@ export const ChatInput: React.FC<ChatInputProps> = ({ onSend, disabled }) => {
         <button
           type="submit"
           disabled={!input.trim() || disabled}
+          aria-label={disabled ? "Sending message" : "Send message"}
+          title={disabled ? "Sending message" : "Send message"}
           className="p-3 mb-1 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:bg-transparent disabled:text-zinc-500 transition-all"
         >
-          {disabled ? <Loader2 className="animate-spin" size={20} /> : <Send size={20} />}
+          {disabled ? <Loader2 className="animate-spin" size={20} aria-hidden="true" /> : <Send size={20} aria-hidden="true" />}
         </button>
       </form>
       <div className="text-center mt-2 text-xs text-zinc-500">
